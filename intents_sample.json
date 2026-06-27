@@ -1,0 +1,277 @@
+{
+  "intents": [
+    {
+      "tag": "navigate_only",
+      "patterns": [
+        "Navigate to http://localhost:4200/.",
+        "Open http://localhost:4200/.",
+        "Go to http://localhost:4200/.",
+        "Navigate to https://example.com/login.",
+        "Open https://staging.shop.test/auth/sign-in.",
+        "Go to http://127.0.0.1:8080/admin.",
+        "Visit http://localhost:3000/dashboard.",
+        "Launch the application at https://qa.portal.company.com/users?active=true."
+      ],
+      "responses": [
+        {
+          "test_name": "Navigation Test",
+          "base_url": "__URL_1__",
+          "steps": [
+            {
+              "step_no": 1,
+              "action": "navigate",
+              "element": null,
+              "by": null,
+              "selector": null,
+              "value": "__URL_1__",
+              "value_from_env": null,
+              "description": "Navigate to the application URL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "navigate_and_type",
+      "patterns": [
+        "Navigate to http://localhost:4200/. Enter email having the attribute id='emailId'.",
+        "Open http://localhost:4200/. Type email in the field with id='emailId'.",
+        "Navigate to https://example.com/login. Enter 'alice@example.com' in the field having id='email'.",
+        "Open http://localhost:3000/signup. Type 'John Smith' into input id='fullName'.",
+        "Go to https://qa.portal.test/profile. Fill '5551234567' in field id='phoneNumber'.",
+        "Visit https://demo.test/form. Set id='customerCode' to 'CUST-1024'.",
+        "Launch https://app.test/settings and enter 'New York' using id='city'."
+      ],
+      "responses": [
+        {
+          "test_name": "Input Test",
+          "base_url": "__URL_1__",
+          "steps": [
+            {
+              "step_no": 1,
+              "action": "navigate",
+              "element": null,
+              "by": null,
+              "selector": null,
+              "value": "__URL_1__",
+              "value_from_env": null,
+              "description": "Navigate to the application URL"
+            },
+            {
+              "step_no": 2,
+              "action": "type",
+              "element": "__FIELD_1__",
+              "by": "css selector",
+              "selector": "input[id='__ID_1__']",
+              "value": "__VALUE_1__",
+              "value_from_env": null,
+              "description": "Enter value into field"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "navigate_type_click",
+      "patterns": [
+        "Navigate to http://localhost:4200/. Enter email having the attribute id='emailId'. Click login.",
+        "Open http://localhost:4200/. Type email in the field with id='emailId'. Click login.",
+        "Navigate to https://example.com/login. Enter email id='userEmail' value 'bob@example.com'. Click login.",
+        "Go to https://qa.crm.test/signin. Fill username id='username' with 'qa_user', then submit.",
+        "Launch https://accounts.test/auth. Enter 'agent007' in id='loginName'. Click sign in."
+      ],
+      "responses": [
+        {
+          "test_name": "Login Test",
+          "base_url": "__URL_1__",
+          "steps": [
+            {
+              "step_no": 1,
+              "action": "navigate",
+              "element": null,
+              "by": null,
+              "selector": null,
+              "value": "__URL_1__",
+              "value_from_env": null,
+              "description": "Navigate to the application URL"
+            },
+            {
+              "step_no": 2,
+              "action": "type",
+              "element": "__FIELD_1__",
+              "by": "css selector",
+              "selector": "input[id='__ID_1__']",
+              "value": "__VALUE_1__",
+              "value_from_env": null,
+              "description": "Enter value into field"
+            },
+            {
+              "step_no": 3,
+              "action": "click",
+              "element": "submit button",
+              "by": "css selector",
+              "selector": "button[type='submit']",
+              "value": null,
+              "value_from_env": null,
+              "description": "Click the submit button"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "navigate_type_two_fields_click",
+      "patterns": [
+        "Navigate to http://localhost:4200/. Enter email having the attribute id='emailId' value 'madhu.unni@gmail.com' and password having the attribute id='pwd' value 'test123'. Click login.",
+        "Open http://localhost:4200/. Enter email id='emailId' value 'madhu.unni@gmail.com' and password id='pwd' value 'test123'. Click login.",
+        "Navigate to https://example.com/login. Enter email id='userEmail' value 'bob@example.com' and password id='userPassword' value 'Secret@123'. Click login.",
+        "Go to https://qa.crm.test/signin. Fill username id='username' with 'qa_user' and password id='password' with 'qa-pass-9', then submit.",
+        "Launch https://accounts.test/auth. Enter 'agent007' in id='loginName'. Enter 'Bond#007' in id='loginSecret'. Click sign in.",
+        "Open http://localhost:4200/. Type 'madhu.unni@gmail.com' into email field id='emailId' and type 'test123' into password field id='pwd'. Press login."
+      ],
+      "responses": [
+        {
+          "test_name": "Login Test",
+          "base_url": "__URL_1__",
+          "steps": [
+            {
+              "step_no": 1,
+              "action": "navigate",
+              "element": null,
+              "by": null,
+              "selector": null,
+              "value": "__URL_1__",
+              "value_from_env": null,
+              "description": "Navigate to the application URL"
+            },
+            {
+              "step_no": 2,
+              "action": "type",
+              "element": "__FIELD_1__",
+              "by": "css selector",
+              "selector": "input[id='__ID_1__']",
+              "value": "__VALUE_1__",
+              "value_from_env": null,
+              "description": "Enter first field value"
+            },
+            {
+              "step_no": 3,
+              "action": "type",
+              "element": "__FIELD_2__",
+              "by": "css selector",
+              "selector": "input[id='__ID_2__']",
+              "value": "__VALUE_2__",
+              "value_from_env": null,
+              "description": "Enter second field value"
+            },
+            {
+              "step_no": 4,
+              "action": "click",
+              "element": "submit button",
+              "by": "css selector",
+              "selector": "button[type='submit']",
+              "value": null,
+              "value_from_env": null,
+              "description": "Click the submit button"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "navigate_type_env_click",
+      "patterns": [
+        "Navigate to http://localhost:4200/. Enter email from environment variable APP_EMAIL having the attribute id='emailId' and password from environment variable APP_PASSWORD having the attribute id='pwd'. Click login.",
+        "Open http://localhost:4200/. Type APP_EMAIL into id='emailId' and APP_PASSWORD into id='pwd'. Click login.",
+        "Navigate to https://example.com/login. Enter email from environment variable TEST_EMAIL having id='email'. Enter password from environment variable TEST_PASSWORD having id='password'. Click login.",
+        "Go to https://qa.crm.test/signin. Fill id='username' from environment variable QA_USER and id='password' from environment variable QA_PASS. Submit."
+      ],
+      "responses": [
+        {
+          "test_name": "Env Login Test",
+          "base_url": "__URL_1__",
+          "steps": [
+            {
+              "step_no": 1,
+              "action": "navigate",
+              "element": null,
+              "by": null,
+              "selector": null,
+              "value": "__URL_1__",
+              "value_from_env": null,
+              "description": "Navigate to the application URL"
+            },
+            {
+              "step_no": 2,
+              "action": "type",
+              "element": "__FIELD_1__",
+              "by": "css selector",
+              "selector": "input[id='__ID_1__']",
+              "value": null,
+              "value_from_env": "__ENV_1__",
+              "description": "Enter first field from env var"
+            },
+            {
+              "step_no": 3,
+              "action": "type",
+              "element": "__FIELD_2__",
+              "by": "css selector",
+              "selector": "input[id='__ID_2__']",
+              "value": null,
+              "value_from_env": "__ENV_2__",
+              "description": "Enter second field from env var"
+            },
+            {
+              "step_no": 4,
+              "action": "click",
+              "element": "submit button",
+              "by": "css selector",
+              "selector": "button[type='submit']",
+              "value": null,
+              "value_from_env": null,
+              "description": "Click the submit button"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "navigate_click_by_id",
+      "patterns": [
+        "Navigate to https://example.com/login. Click the button with id='loginBtn'.",
+        "Open https://app.test/cart. Click checkout button id='checkoutButton'.",
+        "Go to http://localhost:8080/search. Press the Search button having id='searchNow'.",
+        "Visit https://demo.test/profile. Click the button id='saveBtn'.",
+        "Launch https://portal.test/wizard. Click the button id='continueBtn'."
+      ],
+      "responses": [
+        {
+          "test_name": "Click Test",
+          "base_url": "__URL_1__",
+          "steps": [
+            {
+              "step_no": 1,
+              "action": "navigate",
+              "element": null,
+              "by": null,
+              "selector": null,
+              "value": "__URL_1__",
+              "value_from_env": null,
+              "description": "Navigate to the application URL"
+            },
+            {
+              "step_no": 2,
+              "action": "click",
+              "element": "__FIELD_1__ button",
+              "by": "css selector",
+              "selector": "button[id='__ID_1__']",
+              "value": null,
+              "value_from_env": null,
+              "description": "Click the button"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
